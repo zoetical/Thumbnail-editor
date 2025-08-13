@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>固定底图右下角加照片</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app">
+      <header class="toolbar">
+        <div class="group">
+          <button id="pickBase" class="btn">选择固定底图</button>
+          <input id="baseInput" type="file" accept="image/*" hidden>
+          <span id="baseStatus" class="status">未选择底图</span>
+        </div>
+        <div class="group">
+          <button id="pickOverlay" class="btn primary">上传右下角照片</button>
+          <input id="overlayInput" type="file" accept="image/*" hidden>
+          <span id="overlayStatus" class="status">未上传</span>
+        </div>
+        <div class="group">
+          <button id="pickLogo" class="btn">上传左上角 Logo</button>
+          <input id="logoInput" type="file" accept="image/*" hidden>
+          <span id="logoStatus" class="status">未上传</span>
+        </div>
+        <div class="group sliders">
+          <label>大小
+            <input id="sizePercent" type="range" min="5" max="60" value="25">
+            <span id="sizePercentVal">25%</span>
+          </label>
+          <label>圆角
+            <input id="cornerRadius" type="range" min="0" max="200" value="16">
+            <span id="cornerRadiusVal">16px</span>
+          </label>
+          <label>边距
+            <input id="marginPx" type="range" min="0" max="200" value="24">
+            <span id="marginPxVal">24px</span>
+          </label>
+        </div>
+        <div class="group sliders">
+          <label>Logo 大小
+            <input id="logoSizePercent" type="range" min="5" max="60" value="18">
+            <span id="logoSizePercentVal">18%</span>
+          </label>
+          <label>Logo 圆角
+            <input id="logoCornerRadius" type="range" min="0" max="200" value="12">
+            <span id="logoCornerRadiusVal">12px</span>
+          </label>
+          <label>Logo 边距
+            <input id="logoMarginPx" type="range" min="0" max="200" value="24">
+            <span id="logoMarginPxVal">24px</span>
+          </label>
+        </div>
+        <div class="group">
+          <button id="downloadBtn" class="btn success">下载合成图</button>
+        </div>
+      </header>
+
+      <main class="stage">
+        <div id="dropHint" class="drop-hint">将图片拖拽到此处，或使用上方按钮选择</div>
+        <canvas id="canvas"></canvas>
+      </main>
+
+      <footer class="footer">
+        <div class="tip">小贴士：底图会保存在本地浏览器作为“固定底图”。清除浏览器存储可重置。</div>
+      </footer>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+  </html>
+
+
